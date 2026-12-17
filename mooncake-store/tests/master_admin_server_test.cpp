@@ -777,6 +777,7 @@ TEST_F(MasterAdminServerTest, RemoveAllDistinguishesTenantAndGlobalRequests) {
     const auto path = WriteTenantQuotaPolicyForTest(
         {{"tenant-a", 1024 * 1024}, {"tenant-b", 1024 * 1024}});
     WrappedMasterServiceConfig config;
+    config.default_kv_lease_ttl = 5000;
     config.enable_metric_reporting = false;
     config.enable_multi_tenants = true;
     config.tenant_quota_connector_type = "file";
