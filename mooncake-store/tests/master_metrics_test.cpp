@@ -42,6 +42,7 @@ class MasterMetricsTest : public ::testing::Test {
     std::vector<Replica::Descriptor> replica_list;
 
     void TearDown() override {
+        reporter_.Stop();
         runtime_.SetServiceDelegate(nullptr);
         google::ShutdownGoogleLogging();
     }
